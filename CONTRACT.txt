@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract XIbalba is ERC721, Ownable {
+    uint256 public maxSupply = 10000;
+    uint256 public mintPrice = 0.5 ether; 
+    uint256 public maxPerTx = 10; 
+
+    constructor() ERC721("XIbalba", "XIB") Ownable(msg.sender) {}
+
+    // Notice we are now asking for a list of specific IDs! (e.g., [7, 12, 45])
+    function mint(uint256[] calldata tokenIds) external payable {
+        require(tokenIds.length > 0, "Must select at least 1 alien");
+        require(tokenIds.length <= maxPerTx, "You can only mint up to 10 at a time!");
+        
+        // Checks that they sent 0.5 ETH for EVERY alien in their cart
+        require(msg.value >= mintPrice * tokenIds.length, "Not enough ETH sent!");
+
+        // Loops through their cart and mints the specific ones they picked
+        for (uint256 i = 0; i < tokenIds.length; i++) {
+            uint256 tokenId = tokenIds[i];
+            require(tokenId > 0 && tokenId <= maxSupply, "Invalid Alien ID!");
+            
+            // _safeMint automatically blocks the transaction if someone else already bought this exact ID!
+            _safeMint(msg.sender, tokenId);
+        }
+    }
+
+    function withdraw() external onlyOwner {
+        payable(owner()).transfer(address(this).balance);
+    }
+}

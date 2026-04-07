@@ -1,0 +1,350 @@
+/* ==========================================
+   VARIABLES & RESETS
+   ========================================== */
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-panel: #141414;
+  --text-main: #e0e0e0;
+  --text-muted: #888888;
+  --accent: #00ffcc;
+  --border-color: #333333;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: var(--font-mono);
+  background: transparent;
+  color: var(--text-main);
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+button:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left span {
+  margin-right: 0.5rem;
+}
+
+.nav-right {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.connect-btn {
+  border: 1px solid var(--text-main);
+  padding: 0.25rem 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.connect-btn:hover {
+  border-color: var(--accent);
+}
+/* ==========================================
+   GALLERY GRID
+   ========================================== */
+#gallery-container {
+  padding: 2rem;
+  transition: padding 0.3s ease;
+}
+
+#nft-grid {
+  display: grid;
+  /* DESKTOP: Exactly 6 columns (6x6 = 36 items perfectly) */
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.alien-card {
+  border: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Highlights the alien when added to the shopping cart */
+.alien-card.selected {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.6) !important; /* Cool cyan glow */
+  transform: scale(0.95); /* Makes it look slightly "pressed in" */
+  border-width: 3px; /* Thicker border so it stands out */
+  z-index: 10;
+}
+.alien-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.alien-card:hover,
+.alien-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+/* Find your existing .alien-card rule and add these two lines inside it: */
+.alien-card {
+  /* ... your existing code ... */
+  background: linear-gradient(90deg, #111, #222, #111);
+  background-size: 200% 200%;
+  animation: pulse-load 1.5s infinite;
+}
+
+/* Add this at the bottom of your CSS file */
+@keyframes pulse-load {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+/* ==========================================
+   RESPONSIVE LAYOUT (Tablets & Mobile)
+   ========================================== */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #nft-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 columns for medium screens */
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #gallery-container {
+    padding: 1rem; /* Reduce padding on mobile to give cards more space */
+  }
+
+  #nft-grid {
+    /* MOBILE: Force 2 columns. This instantly makes the NFTs much larger! */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem; /* Slightly smaller gap on mobile */
+  }
+}
+
+/* ==========================================
+   DETAILS PANEL (Bottom Docked)
+   ========================================== */
+#details-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--accent);
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  z-index: 150;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.8);
+}
+
+#close-details-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+#close-details-btn:hover {
+  color: var(--accent);
+}
+
+.panel-left {
+  flex-shrink: 0;
+}
+
+.panel-left img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.panel-middle {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-middle h2 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.attributes {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.attr {
+  display: flex;
+  flex-direction: column;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.attr .label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-bottom: 0.2rem;
+}
+
+.panel-right {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--text-main);
+  color: #000000 !important; /* Forces black text normally */
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+
+#mint-btn:hover {
+  background-color: var(--accent) !important;
+  color: #000000 !important; /* Forces black text on hover */
+}
+
+/* Add padding to the bottom of the grid so the panel doesn't cover the last row */
+#gallery-container {
+  padding: 2rem;
+  padding-bottom: 180px;
+}
+
+/* ==========================================
+   WALLET MODAL
+   ========================================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal-content {
+  background: var(--bg-panel);
+  border: 1px solid var(--accent);
+  padding: 2rem;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.modal-header h3 {
+  color: var(--accent);
+}
+
+.wallet-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wallet-btn {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 1rem;
+}
+
+.wallet-btn:hover {
+  border-color: var(--accent);
+  background: rgba(0, 255, 204, 0.05);
+}
+
+.mint-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+#mint-quantity {
+  width: 80px;
+  background-color: #111;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.5rem;
+  outline: none;
+}
+
+/* Removes the ugly default arrows on the number input for a cleaner look */
+#mint-quantity::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XIbalba</title>
+    <link rel="icon" type="image/png" href="images/1.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <div class="nav-left">
+        <span>XIbalba</span> &middot; <span>GEN_00</span> &middot;
+        <span>10K</span> &middot;
+        <span id="minted-counter">0/10000</span>
+      </div>
+      <div class="nav-right">
+        <button id="prev-btn" disabled>[PREV]</button>
+        <span id="page-indicator">PAGE 1/71</span>
+        <button id="next-btn">[NEXT]</button>
+        <button class="connect-btn">[CONNECT]</button>
+      </div>
+    </nav>
+
+    <div id="wallet-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>CONNECT WALLET</h3>
+          <button id="close-modal-btn">[X]</button>
+        </div>
+        <div class="wallet-options">
+          <button class="wallet-btn">MetaMask</button>
+          <button class="wallet-btn">Trust Wallet</button>
+          <button class="wallet-btn">Coinbase Wallet</button>
+          <button class="wallet-btn">OKX Wallet</button>
+          <button class="wallet-btn">Zerion</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="gallery-container">
+      <div id="nft-grid"></div>
+    </main>
+
+    <aside id="details-panel" class="hidden">
+      <button id="close-details-btn">[X]</button>
+
+      <div class="panel-left">
+        <img id="selected-img" src="placeholder.png" alt="Selected NFT" />
+      </div>
+
+      <div class="panel-middle">
+        <h2 id="selected-id">#0000</h2>
+        <div class="attributes">
+          <div class="attr">
+            <span class="label">BACKGROUND</span>
+            <span class="value" id="attr-bg">clinical</span>
+          </div>
+          <div class="attr">
+            <span class="label">PALETTE</span>
+            <span class="value" id="attr-pal">spectral</span>
+          </div>
+          <div class="attr">
+            <span class="label">EXPRESSION</span>
+            <span class="value" id="attr-exp">crossed</span>
+          </div>
+          <div class="attr">
+            <span class="label">MOUTH</span>
+            <span class="value" id="attr-mou">none</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-right">
+        <button id="mint-btn" class="action-btn">MINT</button>
+        <div class="mint-controls">
+          <input type="number" id="mint-quantity" min="1" max="10" value="1" />
+          <button id="mint-btn" class="action-btn">
+            MINT 1 ALIEN (0.5 ETH)
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
